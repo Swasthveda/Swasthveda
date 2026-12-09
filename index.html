@@ -150,6 +150,7 @@ dialog{max-width:680px;width:calc(100% - 32px);max-height:85vh;overflow:auto;bor
 <label for="fp">Select product</label><select id="fp"></select><div class="err" data-e="fp"></div>
 <label for="ft">Select enquiry type</label><select id="ft"><option value="">Choose one</option><option>Joint Care</option><option>Calcium &amp; Bone Wellness</option><option>Men’s Wellness</option><option>General Product Enquiry</option><option>Order Related Support</option><option>Other</option></select><div class="err" data-e="ft"></div>
 <label for="fg">Message</label><textarea id="fg" rows="4"></textarea><div class="err" data-e="fg"></div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="fc" style="width:auto;margin-top:6px"><span>I agree that SwasthVeda may contact me on WhatsApp, phone or email about my enquiry, as described in the Privacy Policy.</span></label><div class="err" data-e="fc"></div>
 <button class="btn" type="submit">Submit Enquiry</button><p id="ok" role="status" class="tag" style="margin-top:12px"></p></form></div></div>
 <div class="wrap" style="padding-top:0"><h2>Frequently asked questions</h2><div class="faq"></div></div>
 </section>
@@ -221,11 +222,11 @@ $("#mb").onclick=function(){document.body.classList.toggle("open")};
 $("#f").addEventListener("submit",function(e){e.preventDefault();var v=function(i){return $("#"+i).value.trim()},er={};
 if(v("fn").length<2)er.fn="Enter your full name.";if(!/^[6-9]\d{9}$/.test(v("fm")))er.fm="Enter a 10-digit Indian mobile number.";
 if(v("fe")&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("fe")))er.fe="Enter a valid email address or leave it blank.";
-if(!v("fp"))er.fp="Choose a product.";if(!v("ft"))er.ft="Choose an enquiry type.";if(v("fg").length<5)er.fg="Write a short message.";
+if(!v("fp"))er.fp="Choose a product.";if(!v("ft"))er.ft="Choose an enquiry type.";if(v("fg").length<5)er.fg="Write a short message.";if(!$("#fc").checked)er.fc="Please tick the box to continue.";
 $$("[data-e]").forEach(function(d){d.textContent=er[d.dataset.e]||""});
 if(Object.keys(er).length){$("#ok").textContent="Please fix the highlighted fields.";return}
 var m="Hello SwasthVeda,\nName: "+v("fn")+"\nMobile: "+v("fm")+(v("fe")?"\nEmail: "+v("fe"):"")+"\nProduct: "+v("fp")+"\nEnquiry type: "+v("ft")+"\nMessage: "+v("fg");
-if(CFG.hook){try{fetch(CFG.hook,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:v("fn"),mobile:v("fm"),email:v("fe"),product:v("fp"),type:v("ft"),message:v("fg")})}).catch(function(){})}catch(x){}}
+if(CFG.hook){try{fetch(CFG.hook,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:v("fn"),mobile:v("fm"),email:v("fe"),product:v("fp"),type:v("ft"),message:v("fg"),consent:"Yes"})}).catch(function(){})}catch(x){}}
 $("#ok").textContent="Thank you. WhatsApp is opening with your enquiry. Tap Send there to complete it.";window.open(wa(m),"_blank","noopener")});
 init();route();
 </script>
